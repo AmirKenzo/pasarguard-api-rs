@@ -74,7 +74,7 @@ impl PanelClient {
     ) -> PanelResult<AdminDetails> {
         self.call(
             Method::PUT,
-            &format!("/api/admin/{username}"),
+            &format!("/api/admin/by-username/{username}"),
             Query::new(),
             json_body(admin)?,
         )
@@ -85,7 +85,7 @@ impl PanelClient {
     pub async fn remove_admin(&self, username: &str) -> PanelResult<()> {
         self.call_unit(
             Method::DELETE,
-            &format!("/api/admin/{username}"),
+            &format!("/api/admin/by-username/{username}"),
             Query::new(),
         )
         .await
@@ -99,7 +99,7 @@ impl PanelClient {
     ) -> PanelResult<UserUsageStatsList> {
         self.call(
             Method::GET,
-            &format!("/api/admin/{username}/usage"),
+            &format!("/api/admin/by-username/{username}/usage"),
             usage_query(params),
             Body::None,
         )
@@ -110,7 +110,7 @@ impl PanelClient {
     pub async fn disable_all_active_users(&self, username: &str) -> PanelResult<AnyPayload> {
         self.call_any(
             Method::POST,
-            &format!("/api/admin/{username}/users/disable"),
+            &format!("/api/admin/by-username/{username}/users/disable"),
             Body::None,
         )
         .await
@@ -120,7 +120,7 @@ impl PanelClient {
     pub async fn activate_all_disabled_users(&self, username: &str) -> PanelResult<AnyPayload> {
         self.call_any(
             Method::POST,
-            &format!("/api/admin/{username}/users/activate"),
+            &format!("/api/admin/by-username/{username}/users/activate"),
             Body::None,
         )
         .await
@@ -130,7 +130,7 @@ impl PanelClient {
     pub async fn remove_all_users(&self, username: &str) -> PanelResult<AnyPayload> {
         self.call_any(
             Method::DELETE,
-            &format!("/api/admin/{username}/users"),
+            &format!("/api/admin/by-username/{username}/users"),
             Body::None,
         )
         .await
@@ -140,7 +140,7 @@ impl PanelClient {
     pub async fn reset_admin_usage(&self, username: &str) -> PanelResult<AdminDetails> {
         self.call(
             Method::POST,
-            &format!("/api/admin/{username}/reset"),
+            &format!("/api/admin/by-username/{username}/reset"),
             Query::new(),
             Body::None,
         )

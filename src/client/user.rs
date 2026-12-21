@@ -198,7 +198,7 @@ impl PanelClient {
     pub async fn get_user(&self, username: &str) -> PanelResult<UserResponse> {
         self.call(
             Method::GET,
-            &format!("/api/user/{username}"),
+            &format!("/api/user/by-username/{username}"),
             Query::new(),
             Body::None,
         )
@@ -273,7 +273,7 @@ impl PanelClient {
     pub async fn revoke_user_subscription(&self, username: &str) -> PanelResult<UserResponse> {
         self.call(
             Method::POST,
-            &format!("/api/user/{username}/revoke_sub"),
+            &format!("/api/user/by-username/{username}/revoke_sub"),
             Query::new(),
             Body::None,
         )
@@ -302,7 +302,7 @@ impl PanelClient {
         let query = Query::new().set("admin_username", admin_username);
         self.call(
             Method::PUT,
-            &format!("/api/user/{username}/set_owner"),
+            &format!("/api/user/by-username/{username}/set_owner"),
             query,
             Body::None,
         )
@@ -521,7 +521,7 @@ impl PanelClient {
     ) -> PanelResult<UserResponse> {
         self.call(
             Method::PUT,
-            &format!("/api/user/{username}"),
+            &format!("/api/user/by-username/{username}"),
             Query::new(),
             json_body(user)?,
         )
@@ -532,7 +532,7 @@ impl PanelClient {
     pub async fn remove_user(&self, username: &str) -> PanelResult<()> {
         self.call_unit(
             Method::DELETE,
-            &format!("/api/user/{username}"),
+            &format!("/api/user/by-username/{username}"),
             Query::new(),
         )
         .await
@@ -567,7 +567,7 @@ impl PanelClient {
     pub async fn reset_user_data_usage(&self, username: &str) -> PanelResult<UserResponse> {
         self.call(
             Method::POST,
-            &format!("/api/user/{username}/reset"),
+            &format!("/api/user/by-username/{username}/reset"),
             Query::new(),
             Body::None,
         )
@@ -649,7 +649,7 @@ impl PanelClient {
     pub async fn active_next_plan(&self, username: &str) -> PanelResult<UserResponse> {
         self.call(
             Method::POST,
-            &format!("/api/user/{username}/active_next"),
+            &format!("/api/user/by-username/{username}/active_next"),
             Query::new(),
             Body::None,
         )
@@ -686,7 +686,7 @@ impl PanelClient {
     ) -> PanelResult<UserSubscriptionUpdateList> {
         self.call(
             Method::GET,
-            &format!("/api/user/{username}/sub_update"),
+            &format!("/api/user/by-username/{username}/sub_update"),
             page_query(params),
             Body::None,
         )
@@ -716,7 +716,7 @@ impl PanelClient {
     ) -> PanelResult<UserUsageStatsList> {
         self.call(
             Method::GET,
-            &format!("/api/user/{username}/usage"),
+            &format!("/api/user/by-username/{username}/usage"),
             usage_query(params),
             Body::None,
         )
@@ -883,7 +883,7 @@ impl PanelClient {
     ) -> PanelResult<UserResponse> {
         self.call(
             Method::PUT,
-            &format!("/api/user/from_template/{username}"),
+            &format!("/api/user/from_template/by-username/{username}"),
             Query::new(),
             json_body(template_user)?,
         )
@@ -941,7 +941,7 @@ impl PanelClient {
     ) -> PanelResult<UserResponse> {
         self.call(
             Method::PUT,
-            &format!("/api/user/{username}/disabled"),
+            &format!("/api/user/by-username/{username}/disabled"),
             Query::new(),
             json_body(status)?,
         )
